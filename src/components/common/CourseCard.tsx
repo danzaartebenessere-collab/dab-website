@@ -22,7 +22,7 @@ const categoryOverlay: Record<string, string> = {
   "Tonificazione & Benessere": "#7FA88F",
   "Balli di coppia": "#DE683C",
   "Bambini & Teen": "#E9B949",
-  "Su richiesta": "#B98A6E",
+  "Su richiesta": "#7FA88F",
 };
 
 const categoryVisual: Record<string, { gradient: string; icon: ComponentType<{ className?: string; strokeWidth?: number }> }> = {
@@ -55,15 +55,8 @@ export function CourseCard({ course, index = 0 }: CourseCardProps) {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 mix-blend-soft-light opacity-80"
-            style={{ backgroundColor: categoryOverlay[course.category] ?? "#B98A6E" }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.16]"
-            style={{
-              background: `linear-gradient(180deg, transparent 35%, ${categoryOverlay[course.category] ?? "#B98A6E"} 100%)`,
-            }}
+            className="pointer-events-none absolute inset-0 opacity-55"
+            style={{ backgroundColor: categoryOverlay[course.category] ?? "#7FA88F" }}
           />
         </div>
       ) : (
