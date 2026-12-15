@@ -17,6 +17,14 @@ const categoryTone: Record<string, string> = {
   "Su richiesta": "bg-dab-cream text-dab-brown",
 };
 
+// Velatura colorata (in trasparenza) sopra le foto, per categoria
+const categoryOverlay: Record<string, string> = {
+  "Tonificazione & Benessere": "#7FA88F",
+  "Balli di coppia": "#DE683C",
+  "Bambini & Teen": "#E9B949",
+  "Su richiesta": "#B98A6E",
+};
+
 const categoryVisual: Record<string, { gradient: string; icon: ComponentType<{ className?: string; strokeWidth?: number }> }> = {
   "Tonificazione & Benessere": { gradient: "from-dab-sage to-dab-brown", icon: Dumbbell },
   "Balli di coppia": { gradient: "from-dab-terracotta to-dab-brown", icon: Music2 },
@@ -36,6 +44,29 @@ export function CourseCard({ course, index = 0 }: CourseCardProps) {
       transition={{ duration: 0.5, delay: (index % 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="group flex flex-col overflow-hidden rounded-3xl border border-dab-border bg-dab-white transition-shadow duration-300 hover:shadow-dab"
     >
+      {course.image ? (
+        <div className="relative h-48 overflow-hidden bg-dab-cream-dark">
+          <img
+            src={course.image}
+            alt={`Lezione di ${course.name} da DAB`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 mix-blend-soft-light opacity-80"
+            style={{ backgroundColor: categoryOverlay[course.category] ?? "#B98A6E" }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.16]"
+            style={{
+              background: `linear-gradient(180deg, transparent 35%, ${categoryOverlay[course.category] ?? "#B98A6E"} 100%)`,
+            }}
+          />
+        </div>
+      ) : (
       <div
         className={cn(
           "relative flex h-32 items-center justify-center overflow-hidden bg-gradient-to-br",
@@ -56,6 +87,7 @@ export function CourseCard({ course, index = 0 }: CourseCardProps) {
         </svg>
         <Icon className="relative h-10 w-10 text-dab-white" strokeWidth={1.5} />
       </div>
+      )}
 
       <div className="flex flex-1 flex-col gap-3 p-6">
         <span

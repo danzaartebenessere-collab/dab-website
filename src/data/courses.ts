@@ -1,4 +1,13 @@
 import type { Course } from "../types";
+import reggaetonTeenImg from "../assets/images/courses/reggaeton-teen.webp";
+import salsaBase2Img from "../assets/images/courses/salsa-base-2.webp";
+import bachataBaseImg from "../assets/images/courses/bachata-base.webp";
+import lezioniPrivateImg from "../assets/images/courses/lezioni-private.webp";
+import zumbaImg from "../assets/images/courses/zumba.webp";
+import danzaPrimiPassiImg from "../assets/images/courses/danza-primi-passi.webp";
+import salsaBaseImg from "../assets/images/courses/salsa-base.webp";
+import stretchingCoreImg from "../assets/images/courses/stretching-core.webp";
+import tonificazioneImg from "../assets/images/courses/tonificazione.webp";
 
 // Catalogo corsi DAB.
 // Testi e orari provvisori dove non ancora confermati: modifica liberamente
@@ -27,21 +36,7 @@ export const courses: Course[] = [
     level: "Tutti i livelli",
     duration: "1 ora",
     schedule: "Lunedì 12:30 e 19:00 · Mercoledì 12:30 · Venerdì 12:30",
-    featured: true,
-  },
-  {
-    id: "risveglio-muscolare",
-    slug: "risveglio-muscolare",
-    name: "Risveglio muscolare",
-    shortDescription:
-      "Un'ora dolce per riattivare il tono muscolare, pensata per chi riparte da zero.",
-    fullDescription:
-      "Corso rivolto a chi non si approccia all'attività sportiva da molti anni. Proponiamo un'ora di esercizi di tonificazione volti a riattivare il tono muscolare e al miglioramento di tutti quei movimenti che ritroviamo nella vita quotidiana.",
-    category: "Tonificazione & Benessere",
-    audience: "Adulti",
-    level: "Principianti",
-    duration: "1 ora",
-    schedule: "Mercoledì 9:30 · Venerdì 9:30",
+    image: tonificazioneImg,
     featured: true,
   },
   {
@@ -57,6 +52,7 @@ export const courses: Course[] = [
     level: "Tutti i livelli",
     duration: "1 ora (2 x 30 min)",
     schedule: "Lunedì 13:30 · Mercoledì 10:30 e 13:30 · Venerdì 10:30 e 13:30",
+    image: stretchingCoreImg,
     featured: false,
   },
   {
@@ -71,6 +67,7 @@ export const courses: Course[] = [
     level: "Tutti i livelli",
     duration: "1 ora",
     schedule: "Lunedì 20:00",
+    image: zumbaImg,
     featured: true,
   },
   {
@@ -85,6 +82,7 @@ export const courses: Course[] = [
     level: "Principianti",
     duration: "1 ora",
     schedule: "Martedì 19:00",
+    image: bachataBaseImg,
     featured: true,
   },
   {
@@ -99,6 +97,7 @@ export const courses: Course[] = [
     level: "Principianti",
     duration: "1 ora",
     schedule: "Lunedì 21:00",
+    image: salsaBaseImg,
     featured: false,
   },
   {
@@ -113,6 +112,7 @@ export const courses: Course[] = [
     level: "Intermedio",
     duration: "1 ora",
     schedule: "Martedì 20:00",
+    image: salsaBase2Img,
     featured: false,
   },
   {
@@ -127,6 +127,7 @@ export const courses: Course[] = [
     level: "Principianti",
     duration: "1 ora",
     schedule: "Martedì 17:00 · Giovedì 17:00",
+    image: danzaPrimiPassiImg,
     featured: true,
   },
   {
@@ -141,6 +142,7 @@ export const courses: Course[] = [
     level: "Tutti i livelli",
     duration: "1 ora",
     schedule: "Martedì 18:00 · Giovedì 18:00",
+    image: reggaetonTeenImg,
     featured: false,
   },
   {
@@ -154,6 +156,7 @@ export const courses: Course[] = [
     audience: "Adulti",
     level: "Tutti i livelli",
     schedule: "Su prenotazione",
+    image: lezioniPrivateImg,
     featured: false,
   },
   {
